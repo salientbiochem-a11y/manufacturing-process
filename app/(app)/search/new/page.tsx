@@ -1,4 +1,5 @@
 import { createSearch } from '@/app/actions/search';
+import SubmitButton from '@/components/SubmitButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -87,7 +88,7 @@ export default async function NewSearchPage({ searchParams }: { searchParams: Pr
           </div>
         </details>
 
-        <button type="submit">Create project &amp; start AI research</button>
+        <SubmitButton label="Create project & start AI research" pendingLabel="Creating project…" />
       </form>
     </>
   );

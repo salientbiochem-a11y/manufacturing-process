@@ -4,6 +4,8 @@ import RunPanel from '@/components/RunPanel';
 import ImagePanel from '@/components/ImagePanel';
 import Flowchart, { type FlowNode } from '@/components/Flowchart';
 import { Block } from '@/components/Render';
+import SubmitButton from '@/components/SubmitButton';
+import { deleteProject } from '@/app/actions/projects';
 import { STEP_LABEL, STEP_ORDER, type StepKey } from '@/lib/ai/steps';
 
 export const dynamic = 'force-dynamic';
@@ -90,6 +92,15 @@ export default async function ProjectPage({
             <span className={`badge ${project.status}`}>{String(project.status).replace('_', ' ')}</span>
           </div>
         </div>
+        <form action={deleteProject}>
+          <input type="hidden" name="id" value={id} />
+          <SubmitButton
+            label="Delete project"
+            pendingLabel="Deleting…"
+            className="danger"
+            confirmMessage={`Delete project "${project.product_name}" and all its research, files and images? This cannot be undone.`}
+          />
+        </form>
       </div>
 
       {project.blocked ? (

@@ -156,3 +156,10 @@ ul.steps li { display: flex; align-items: center; gap: 10px; padding: 7px 0; bor
 .img-grid figure { margin: 0; border: 1px solid var(--grey-100); border-radius: 8px; overflow: hidden; background: #fff; }
 .img-grid img { width: 100%; display: block; }
 .img-grid figcaption { padding: 10px 12px; font-size: 13px; }
+
+/* Delete controls */
+button.danger { background: var(--bad); }
+button.danger:hover { background: #8f1f19; }
+button.danger-sm { background: transparent; color: var(--bad); border: 1px solid var(--bad); padding: 3px 10px; font-size: 12px; }
+button.danger-sm:hover { background: #f9dcda; }
+.danger-zone { border-color: #e8b5b1; }

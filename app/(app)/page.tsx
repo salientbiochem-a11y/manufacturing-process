@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
+import { deleteProject, deleteAllProjects } from '@/app/actions/projects';
+import SubmitButton from '@/components/SubmitButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,9 +30,9 @@ function fmt(iso: string) {
 export default async function Dashboard({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; created?: string; warn?: string }>;
+  searchParams: Promise<{ q?: string; created?: string; warn?: string; deleted?: string; err?: string }>;
 }) {
-  const { q, created, warn } = await searchParams;
+  const { q, created, warn, deleted, err } = await searchParams;
   const supabase = await createClient();
 
   const { data } = await supabase
@@ -81,6 +83,10 @@ export default async function Dashboard({
       </div>
 
       {created ? <div className="notice ok">Research saved.</div> : null}
+      {deleted ? (
+        <div className="notice ok">{deleted === '1' ? 'Project deleted.' : deleted === '0' ? 'There were no projects to delete.' : `${deleted} projects deleted.`}</div>
+      ) : null}
+      {err ? <div className="notice err">{err}</div> : null}
       {warn ? <div className="notice warn">Saved, but some files could not be uploaded ({warn}). Try again from the project.</div> : null}
 
       <div className="cards">
@@ -127,6 +133,7 @@ export default async function Dashboard({
                   <th>Manufacturer</th>
                   <th>Status</th>
                   <th>Risk tier</th>
+                  <th></th>
                 </tr>
               </thead>
               <tbody>
@@ -147,6 +154,17 @@ export default async function Dashboard({
                     <td>
                       <span className={`badge tier-${p.risk_tier}`}>{p.risk_tier}</span>
                     </td>
+                    <td>
+                      <form action={deleteProject}>
+                        <input type="hidden" name="id" value={p.id} />
+                        <SubmitButton
+                          label="Delete"
+                          pendingLabel="Deleting…"
+                          className="danger-sm"
+                          confirmMessage={`Delete project "${p.product_name}" and all its research, files and images? This cannot be undone.`}
+                        />
+                      </form>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -154,6 +172,24 @@ export default async function Dashboard({
           </div>
         )}
       </div>
+
+      {total > 0 ? (
+        <details className="panel danger-zone">
+          <summary>
+            <strong>Delete all projects</strong>
+          </summary>
+          <form action={deleteAllProjects} style={{ marginTop: 12 }}>
+            <p className="help" style={{ marginBottom: 8 }}>
+              This permanently deletes all {total} projects with their research, uploaded files and generated images. Type <strong>DELETE</strong> to
+              confirm.
+            </p>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <input type="text" name="confirm" placeholder="DELETE" autoComplete="off" style={{ maxWidth: 200 }} />
+              <SubmitButton label="Delete all projects" pendingLabel="Deleting…" className="danger" />
+            </div>
+          </form>
+        </details>
+      ) : null}
 
       <div className="panel">
         <h2>Competitor-wise research</h2>
