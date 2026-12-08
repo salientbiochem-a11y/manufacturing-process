@@ -134,7 +134,9 @@ export default async function Dashboard({
                   <tr key={p.id}>
                     <td>{fmt(p.created_at)}</td>
                     <td>
-                      <strong>{p.product_name}</strong>
+                      <Link href={`/project/${p.id}`}>
+                        <strong>{p.product_name}</strong>
+                      </Link>
                     </td>
                     <td>{p.cas_number ?? '—'}</td>
                     <td>{p.competitor_brand ?? '—'}</td>

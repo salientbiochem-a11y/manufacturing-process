@@ -17,9 +17,15 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     redirect('/no-access');
   }
 
+  const { data: recent } = await supabase
+    .from('research_projects')
+    .select('id, product_name')
+    .order('created_at', { ascending: false })
+    .limit(20);
+
   return (
     <div className="shell">
-      <Sidebar />
+      <Sidebar projects={(recent ?? []) as { id: string; product_name: string }[]} />
       <main className="main">{children}</main>
     </div>
   );

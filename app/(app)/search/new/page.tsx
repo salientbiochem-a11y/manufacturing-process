@@ -14,46 +14,51 @@ export default async function NewSearchPage({ searchParams }: { searchParams: Pr
 
       <form action={createSearch} encType="multipart/form-data">
         <div className="panel">
-          <h2>Product</h2>
+          <h2>What do you want to research?</h2>
+          <p className="help" style={{ marginBottom: 14 }}>
+            Enter the product and the country or region. AI will web-search the competitor brands and the large manufacturers there, and then prepare
+            the full project page (product, route, raw materials, QC, safety, RFT and flowchart).
+          </p>
           <div className="grid2">
             <div className="field">
               <label htmlFor="product_name">Product / chemical name *</label>
               <input id="product_name" name="product_name" type="text" required />
             </div>
             <div className="field">
-              <label htmlFor="chemical_name">Chemical name</label>
-              <input id="chemical_name" name="chemical_name" type="text" />
-            </div>
-            <div className="field">
-              <label htmlFor="cas_number">CAS number</label>
-              <input id="cas_number" name="cas_number" type="text" placeholder="where applicable" />
+              <label htmlFor="region">Country / region for market research *</label>
+              <input id="region" name="region" type="text" required defaultValue="India" />
+              <div className="help">e.g. India, Gujarat, South Asia, EU</div>
             </div>
           </div>
         </div>
 
-        <div className="panel">
-          <h2>Competitor</h2>
-          <div className="grid2">
+        <details className="panel">
+          <summary>
+            <strong>Optional details</strong> <span className="help">— CAS, application, target quality, competitor hint, documents</span>
+          </summary>
+          <div className="grid2" style={{ marginTop: 14 }}>
             <div className="field">
-              <label htmlFor="competitor_brand">Competitor brand name</label>
-              <input id="competitor_brand" name="competitor_brand" type="text" />
+              <label htmlFor="cas_number">CAS number</label>
+              <input id="cas_number" name="cas_number" type="text" />
             </div>
             <div className="field">
-              <label htmlFor="competitor_manufacturer">Competitor manufacturer name</label>
-              <input id="competitor_manufacturer" name="competitor_manufacturer" type="text" />
+              <label htmlFor="competitor_brand">Competitor brand (only if you already know one)</label>
+              <input id="competitor_brand" name="competitor_brand" type="text" />
             </div>
             <div className="field">
               <label htmlFor="competitor_url">Competitor website URL</label>
               <input id="competitor_url" name="competitor_url" type="url" placeholder="https://" />
             </div>
+            <div className="field">
+              <label htmlFor="intended_application">Intended application and end-use</label>
+              <textarea id="intended_application" name="intended_application" />
+            </div>
+            <div className="field">
+              <label htmlFor="target_quality">Target quality and commercial requirements</label>
+              <textarea id="target_quality" name="target_quality" />
+            </div>
           </div>
-        </div>
-
-        <div className="panel">
-          <h2>Documents</h2>
-          <div className="help" style={{ marginBottom: 12 }}>
-            Files are stored privately. Total upload limit is currently 4 MB per submission.
-          </div>
+          <h3 style={{ margin: '18px 0 6px', fontSize: 14 }}>Documents (private, 4 MB total per submission; PDFs are read by the AI)</h3>
           <div className="grid2">
             <div className="field">
               <label htmlFor="tds">Technical Data Sheet (TDS)</label>
@@ -64,10 +69,6 @@ export default async function NewSearchPage({ searchParams }: { searchParams: Pr
               <input id="spec" name="spec" type="file" accept=".pdf" />
             </div>
             <div className="field">
-              <label htmlFor="image">Product image</label>
-              <input id="image" name="image" type="file" accept="image/*" />
-            </div>
-            <div className="field">
               <label htmlFor="sds">Safety Data Sheet (SDS)</label>
               <input id="sds" name="sds" type="file" accept=".pdf,.doc,.docx" />
             </div>
@@ -76,27 +77,17 @@ export default async function NewSearchPage({ searchParams }: { searchParams: Pr
               <input id="coa" name="coa" type="file" accept=".pdf,.doc,.docx" />
             </div>
             <div className="field">
+              <label htmlFor="image">Product image</label>
+              <input id="image" name="image" type="file" accept="image/*" />
+            </div>
+            <div className="field">
               <label htmlFor="refs">Additional reference documents</label>
               <input id="refs" name="refs" type="file" multiple />
             </div>
           </div>
-        </div>
+        </details>
 
-        <div className="panel">
-          <h2>Requirements</h2>
-          <div className="grid2">
-            <div className="field">
-              <label htmlFor="intended_application">Intended application and end-use</label>
-              <textarea id="intended_application" name="intended_application" />
-            </div>
-            <div className="field">
-              <label htmlFor="target_quality">Target product quality and commercial requirements</label>
-              <textarea id="target_quality" name="target_quality" />
-            </div>
-          </div>
-        </div>
-
-        <button type="submit">Save search</button>
+        <button type="submit">Create project &amp; start AI research</button>
       </form>
     </>
   );

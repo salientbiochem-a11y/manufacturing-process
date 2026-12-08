@@ -33,6 +33,9 @@ export async function createSearch(formData: FormData) {
   const productName = text(formData, 'product_name');
   if (!productName) fail('Product / chemical name is required.');
 
+  const region = text(formData, 'region');
+  if (!region) fail('Country / region is required.');
+
   const url = text(formData, 'competitor_url');
   if (url && !/^https?:\/\//i.test(url)) fail('Competitor website must start with http:// or https://');
 
@@ -55,7 +58,7 @@ export async function createSearch(formData: FormData) {
     .from('research_projects')
     .insert({
       product_name: productName,
-      chemical_name: text(formData, 'chemical_name'),
+      region,
       cas_number: text(formData, 'cas_number'),
       competitor_brand: text(formData, 'competitor_brand'),
       competitor_manufacturer: text(formData, 'competitor_manufacturer'),
@@ -93,5 +96,6 @@ export async function createSearch(formData: FormData) {
     }
   }
 
-  redirect(failed > 0 ? `/?created=1&warn=${failed}` : '/?created=1');
+  // One project = one page; the AI research starts automatically there.
+  redirect(`/project/${project.id}?autorun=1`);
 }

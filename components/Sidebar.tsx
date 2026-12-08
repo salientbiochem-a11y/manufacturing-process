@@ -4,24 +4,15 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { logout } from '@/app/actions/auth';
 
+export type SidebarProject = { id: string; product_name: string };
+
 const live = [
   { href: '/', label: 'Dashboard' },
-  { href: '/search/new', label: 'New Search' },
+  { href: '/search/new', label: '+ New Search' },
   { href: '/account', label: 'Account' },
 ];
 
-const planned = [
-  'Competitor Intelligence',
-  'Process Development',
-  'Raw Material QC',
-  'Finished Goods QC',
-  'Process Safety & EHS',
-  'Flowchart Library',
-  'Reports',
-  'RFT System',
-];
-
-export default function Sidebar() {
+export default function Sidebar({ projects }: { projects: SidebarProject[] }) {
   const pathname = usePathname();
   return (
     <aside className="sidebar">
@@ -38,11 +29,12 @@ export default function Sidebar() {
             </Link>
           );
         })}
-        <h4>Planned modules</h4>
-        {planned.map((label) => (
-          <span key={label} className="disabled" title="Not built yet">
-            {label}
-          </span>
+        <h4>Projects</h4>
+        {projects.length === 0 ? <span className="disabled">No projects yet</span> : null}
+        {projects.map((p) => (
+          <Link key={p.id} href={`/project/${p.id}`} className={pathname === `/project/${p.id}` ? 'active' : ''}>
+            {p.product_name}
+          </Link>
         ))}
       </nav>
       <form action={logout}>
