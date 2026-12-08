@@ -161,7 +161,7 @@ export default async function ProjectPage({
                 </div>
               </>
             ) : (
-              <Block data={s.content} skip={k === 'flow' ? ['nodes'] : []} />
+              <Block data={s.content} />
             )}
             {s && s.status === 'done' && (s.sources ?? []).length > 0 ? (
               <details className="sources">
